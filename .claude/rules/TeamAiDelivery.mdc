@@ -1,0 +1,64 @@
+---
+description: 面向 OpenSpec、Superpowers、自定义命令与 Skills 的团队 AI 交付规则。
+alwaysApply: true
+---
+
+# Team AI Delivery Rules（团队 AI 交付规则）
+
+## 核心工作流
+
+对于非琐碎的功能开发、行为变更、API 变更、数据模型变更、安全敏感变更或跨模块重构：
+
+1. **先从 OpenSpec 开始**
+2. **在 `openspec/changes/<id>/` 下创建或更新变更**
+3. **在 proposal、tasks 与相关 spec deltas 经评审之前，不要实现**
+4. **优先使用团队命令**：
+   - `/team-explore` - 探索需求
+   - `/team-propose` - 创建提案
+   - `/team-plan` - 审查任务
+   - `/team-apply` - 实现任务
+   - `/team-verify` - 验证结果
+   - `/team-review` - 代码审查
+   - `/team-archive` - 归档变更
+   - `/team-retro` - 复盘改进
+
+## 必须提供的证据
+
+在宣称完成之前，必须提供：
+- OpenSpec 校验结果：`openspec validate <change-id> --strict`
+- 相关的 test/build/lint 结果
+- 对 UI 或流程变更的手工验证步骤
+
+## 范围控制
+
+- 将改动限制在当前活跃的 OpenSpec 变更范围内
+- 不要做无关重构
+- 若实现发现需求缺失，在继续前先更新 OpenSpec
+
+## 不可跳过的步骤
+
+- ❌ 不要跳过 OpenSpec 创建直接实现
+- ❌ 不要跳过测试
+- ❌ 不要跳过验证
+- ❌ 不要跳过评审（如有要求）
+- ❌ 不要在未决问题未解决时实现
+
+## 命令参数约定
+
+- `propose`：自由文本或 change-id
+- `apply/verify/archive`：必须有 change-id
+- 如果缺少必要参数，先询问而非猜测
+
+## Bad Case 回填
+
+如果发现 AI 行为不符合预期：
+1. 记录 Bad Case（场景、错误、期望）
+2. 执行 `/team-retro` 回填 Skill
+3. 更新相关 Skill 规则
+
+## 长期约定
+
+- OpenSpec 产物存储在 `openspec/`
+- Skills 存储在 `.claude/skills/` 或 `.cursor/skills/`
+- 命令存储在 `.claude/commands/` 或 `.cursor/commands/`
+- 规则存储在 `.claude/rules/` 或 `.cursor/rules/`
